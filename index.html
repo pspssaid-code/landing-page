@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🎁 احصل على جائزتك الآن!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500&display=swap');
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+      margin: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: rgba(255,255,255,0.12);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    h1 {font-size: 26px; margin-bottom: 10px;}
+    p {font-size: 17px; margin-bottom: 20px;}
+    .reward-img {
+      width: 200px;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(255,255,255,0.4);
+      margin-bottom: 15px;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      margin-bottom: 10px;
+      font-size: 16px;
+      text-align: center;
+    }
+    .btn {
+      background: #ffcc00;
+      color: #000;
+      padding: 13px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {background: #ffe066; transform: scale(1.05);}
+    .timer {font-size: 20px; font-weight: bold; color: #ffeb3b; margin-top: 8px;}
+    .stock {font-size: 18px; color: #ff6b6b; margin-top: 8px; font-weight: bold;}
+    /* قسم الفائزين */
+    .winners {
+      margin-top: 25px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 15px;
+      text-align: left;
+    }
+    .winners h3 {
+      text-align: center;
+      color: #ffeb3b;
+      margin-bottom: 10px;
+    }
+    .winner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      background: rgba(255,255,255,0.08);
+      padding: 8px 10px;
+      border-radius: 8px;
+      animation: slideUp 0.6s ease forwards;
+    }
+    .winner img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+    }
+    .winner-info {
+      flex: 1;
+    }
+    .winner-info span {
+      display: block;
+      font-size: 14px;
+    }
+    .winner-info .name {font-weight: bold;}
+    .winner-info .country {color: #ffeb3b;}
+    .winner-time {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    /* أنيميشن ظهور الفائزين */
+    @keyframes slideUp {
+      0% {opacity: 0; transform: translateY(20px);}
+      100% {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 احصل على بطاقتك المجانية الآن!</h1>
+    <img src="https://i.imgur.com/G8ZC0JZ.png" alt="جائزة" class="reward-img" />
+    <p>أدخل اسمك أو بريدك الإلكتروني ثم أكمل عرضًا واحدًا لتفعيل المكافأة 👇</p>
+
+    <input type="text" id="username" placeholder="اكتب اسمك أو بريدك هنا" />
+    <div class="timer" id="countdown">05:00</div>
+    <div class="stock" id="stock">🎯 تبقى <span id="stockCount">5</span> بطاقات فقط!</div>
+
+    <button class="btn" id="unlockBtn">افتح القفل الآن 🔓</button>
+
+    <!-- قائمة آخر الفائزين -->
+    <div class="winners" id="winnersList">
+      <h3>🏆 آخر الأشخاص الذين حصلوا على بطاقاتهم</h3>
+    </div>
+  </div>
+
+  <script>
+    const lockerUrl = "https://applocked.org/cl/i/qnk126"; // غيّر إلى رابط الـContent Locker الخاص بك
+    let time = 5 * 60;
+    let stock = 5;
+    const countdownEl = document.getElementById("countdown");
+    const stockEl = document.getElementById("stockCount");
+
+    // عداد الوقت
+    const timer = setInterval(() => {
+      const minutes = Math.floor(time / 60);
+      const seconds = time % 60;
+      countdownEl.textContent = `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+      time--;
+      if (time < 0) {
+        clearInterval(timer);
+        countdownEl.textContent = "انتهى الوقت ⏰";
+      }
+    }, 1000);
+
+    // عداد الجوائز
+    const stockTimer = setInterval(() => {
+      if (stock > 1 && Math.random() > 0.5) {
+        stock--;
+        stockEl.textContent = stock;
+      }
+    }, 15000);
+
+    // زر القفل
+    document.getElementById("unlockBtn").addEventListener("click", function () {
+      const username = document.getElementById("username").value.trim();
+      if (username === "") {
+        alert("الرجاء إدخال اسمك أو بريدك الإلكتروني قبل المتابعة.");
+        return;
+      }
+      window.open(lockerUrl, "_blank");
+    });
+
+    // قائمة المستخدمين العشوائية
+    const users = [
+      {name: "أحمد", country: "مصر", img: "https://i.imgur.com/7kZ7G6X.png"},
+      {name: "ليلى", country: "المغرب", img: "https://i.imgur.com/8Km9tLL.png"},
+      {name: "سعيد", country: "السعودية", img: "https://i.imgur.com/0r6bQ0z.png"},
+      {name: "نور", country: "الجزائر", img: "https://i.imgur.com/3G6X2l5.png"},
+      {name: "هند", country: "تونس", img: "https://i.imgur.com/9x6c0tT.png"},
+      {name: "يوسف", country: "الأردن", img: "https://i.imgur.com/eY1Kb8I.png"},
+      {name: "سارة", country: "لبنان", img: "https://i.imgur.com/5F3hN3I.png"},
+      {name: "إبراهيم", country: "العراق", img: "https://i.imgur.com/QmKJ9kP.png"}
+    ];
+
+    const winnersContainer = document.getElementById("winnersList");
+
+    function addWinner() {
+      const u = users[Math.floor(Math.random() * users.length)];
+      const winnerDiv = document.createElement("div");
+      winnerDiv.classList.add("winner");
+      winnerDiv.innerHTML = `
+        <img src="${u.img}" alt="avatar">
+        <div class="winner-info">
+          <span class="name">${u.name}</span>
+          <span class="country">${u.country}</span>
+        </div>
+        <div class="winner-time">قبل لحظات</div>
+      `;
+      winnersContainer.prepend(winnerDiv);
+      const allWinners = winnersContainer.querySelectorAll(".winner");
+      if (allWinners.length > 6) allWinners[allWinners.length - 1].remove();
+    }
+
+    // إضافة أولية
+    for (let i = 0; i < 3; i++) addWinner();
+
+    // إضافة مستمرة كل 15 ثانية
+    setInterval(() => {
+      addWinner();
+      if (stock > 1 && Math.random() > 0.6) {
+        stock--;
+        stockEl.textContent = stock;
+      }
+    }, 15000);
+  </script>
+</body>
+</html>
